@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soma Kiran Gonella – Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---- Base Reset ---- */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 10.5pt;
+            color: #1e293b;
+            background: #fff;
+            line-height: 1.45;
+        }
+
+        /* ---- Page Layout ---- */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 14mm 16mm 12mm 16mm;
+        }
+
+        /* ---- Header ---- */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 2.5px solid #4f46e5;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+        .header img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            border: 2px solid #4f46e5;
+            flex-shrink: 0;
+        }
+        .header-text h1 {
+            font-size: 22pt;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+        .header-text .title {
+            font-size: 10pt;
+            color: #4f46e5;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .header-text .contact {
+            font-size: 8.5pt;
+            color: #475569;
+            margin-top: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header-text .contact span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ---- Section Titles ---- */
+        .section-title {
+            font-size: 9pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #4f46e5;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 3px;
+            margin-bottom: 9px;
+            margin-top: 14px;
+        }
+
+        /* ---- Summary ---- */
+        .summary p {
+            font-size: 9.5pt;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        /* ---- Experience ---- */
+        .exp-item { margin-bottom: 11px; }
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .exp-header h3 {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .exp-header .date {
+            font-size: 8.5pt;
+            color: #64748b;
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: 8px;
+        }
+        .exp-company {
+            font-size: 9pt;
+            color: #4f46e5;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .exp-context {
+            font-size: 8.5pt;
+            color: #64748b;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        .exp-bullets {
+            padding-left: 14px;
+            list-style: disc;
+        }
+        .exp-bullets li {
+            font-size: 8.8pt;
+            color: #334155;
+            margin-bottom: 3px;
+            line-height: 1.4;
+        }
+
+        /* ---- Two-column section ---- */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* ---- Initiatives ---- */
+        .initiative-item { margin-bottom: 8px; }
+        .initiative-item h4 {
+            font-size: 9pt;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+        .initiative-item p {
+            font-size: 8.3pt;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        /* ---- Competencies ---- */
+        .competencies-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px 16px;
+        }
+        .competency-tag {
+            font-size: 8.5pt;
+            color: #334155;
+            padding: 3px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .competency-tag::before {
+            content: '▸';
+            color: #4f46e5;
+            font-size: 9pt;
+            flex-shrink: 0;
+        }
+
+        /* ---- Education ---- */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .edu-item h5 {
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .edu-item p {
+            font-size: 8pt;
+            color: #64748b;
+        }
+
+        /* ---- Print Control ---- */
+        .no-break { page-break-inside: avoid; }
+        .page-break { page-break-before: always; }
+
+        /* ---- Print Media ---- */
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .page { margin: 0; padding: 12mm 14mm 10mm 14mm; }
+        }
+
+        /* ---- Screen view button ---- */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 14px rgba(79,70,229,0.35);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 999;
+        }
+        .print-btn:hover { background: #4338ca; }
+        @media print { .print-btn { display: none; } }
+    </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">
+    ⬇ Export to PDF
+</button>
+
+<div class="page">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <img src="profile.jpg" alt="Soma Kiran Gonella">
+        <div class="header-text">
+            <h1>Soma Kiran Gonella</h1>
+            <div class="title">HR Business Partner &amp; AI-Forward Practitioner</div>
+            <div class="contact">
+                <span>📞 +91 93815 48500</span>
+                <span>✉ soma.kiran20@gmail.com</span>
+                <span>🔗 linkedin.com/in/soma-kiran-gonella-a9160626</span>
+                <span>📍 Hyderabad, India</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== PROFESSIONAL SUMMARY ===== -->
+    <div class="section-title">Professional Summary</div>
+    <div class="summary no-break">
+        <p>HR Business Partner with 10+ years of experience across high-growth technology companies and global R&amp;D centers. Specializes in building people systems that enable rapid organizational scale — across talent acquisition, total rewards, culture, DEI, L&amp;D, and workforce analytics. Proven ability to operate as a foundational HR hire, a strategic HRBP, and a data-informed people leader across Unicorn-stage startups and Tier-1 global OEMs.</p>
+    </div>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <div class="section-title">Professional Experience</div>
+
+    <div class="exp-item no-break">
+        <div class="exp-header">
+            <h3>HR Business Partner</h3>
+            <span class="date">Jan 2022 – Present</span>
+        </div>
+        <div class="exp-company">Zeta · Hyderabad</div>
+        <div class="exp-context">Zeta is an Indian fintech unicorn offering B2B tech solutions to banking and insurance sectors globally.</div>
+        <ul class="exp-bullets">
+            <li>Joined as the foundational first HR hire; scaled the Hyderabad center from 0 to 400+ employees across Engineering, Product, UX, and GTM functions.</li>
+            <li>Built and led talent acquisition for elite SRE, Cloud, and Data Science teams; designed complex career ladders and Total Rewards structures.</li>
+            <li>Managed the full employee lifecycle — pre-joining engagement, onboarding, internal mobility, and structured offboarding.</li>
+            <li>Drove cultural integration through the "One Zeta" framework, reinforcing values and alignment during rapid Series-C scaling.</li>
+            <li>Implemented continuous listening strategies via pulse surveys and structured skip-levels to identify and address engagement risks proactively.</li>
+            <li>Led workforce diversification initiative in Cloud Operations, redesigning roles to support inclusive hiring and improve DEI representation.</li>
+            <li>Built a leadership-facing workforce intelligence dashboard benchmarking teams on retention risk, compensation positioning, and engagement.</li>
+            <li>Partnered with Finance to manage workforce budgets and analytical dashboards tracking People metrics for global leadership.</li>
+        </ul>
+    </div>
+
+    <div class="exp-item no-break">
+        <div class="exp-header">
+            <h3>Assistant Manager – HR</h3>
+            <span class="date">Jul 2015 – Jan 2022</span>
+        </div>
+        <div class="exp-company">Hyundai Mobis Software R&amp;D · Hyderabad</div>
+        <div class="exp-context">Tier-1 global automotive supplier ranked 6th worldwide, delivering cutting-edge technology to OEMs.</div>
+        <ul class="exp-bullets">
+            <li>Served as the strategic HR bridge between the Hyderabad GCC and South Korean HQ; managed growth from 250 to 800+ employees.</li>
+            <li>Established end-to-end talent acquisition, managing candidate data analysis and hyper-growth hiring for ADAS and Infotainment engineering divisions.</li>
+            <li>Designed a structured learning architecture aligned with HQ competency frameworks; leveraged Kirkpatrick Model to assess effectiveness.</li>
+            <li>Led compensation realignment using Mercer benchmarking data for Infotainment and ADAS divisions; designed standardized pay bands to improve market positioning.</li>
+            <li>Deployed performance management processes to eliminate managerial bias and support succession planning across engineering roles.</li>
+            <li>Implemented an employee recognition framework driving manager-led and peer-driven recognition tied to organizational values.</li>
+            <li>Collaborated with Legal and IT teams to deliver InfoSec awareness training and maintain HR policy governance.</li>
+            <li>Recognized with the Outstanding Employee Award (2022–2023) for contributions to HR operations and organizational governance.</li>
+        </ul>
+    </div>
+
+    <!-- ===== PAGE 2 ===== -->
+    <div class="page-break"></div>
+
+    <!-- ===== KEY INITIATIVES ===== -->
+    <div class="section-title">Key Strategic Initiatives</div>
+    <div class="two-col">
+        <div>
+            <div class="initiative-item no-break">
+                <h4>Leadership Workforce Intelligence Dashboard</h4>
+                <p>Built a talent analytics framework leveraging tenure, compensation, performance, and engagement scores. Leadership-facing dashboard benchmarked teams against org averages, enabling targeted retention interventions.</p>
+            </div>
+            <div class="initiative-item no-break">
+                <h4>DEI Analytics &amp; Architecture</h4>
+                <p>Led workforce diversification in a 24×7 Cloud Operations team. Redesigned roles into shift-critical and shift-flexible categories, improving DEI metrics without impacting operational delivery.</p>
+            </div>
+            <div class="initiative-item no-break">
+                <h4>Learning Architecture for Engineering Excellence</h4>
+                <p>Designed structured learning journeys and IDPs at Hyundai Mobis aligned with HQ competency frameworks. Used Kirkpatrick Model to assess effectiveness across Infotainment and ADAS divisions.</p>
+            </div>
+        </div>
+        <div>
+            <div class="initiative-item no-break">
+                <h4>Strategic Compensation Realignment &amp; Market Benchmarking</h4>
+                <p>Conducted a Mercer-benchmarked compensation review for niche automotive engineering talent. Designed standardized pay bands and correction strategies to address market misalignment and reduce attrition.</p>
+            </div>
+            <div class="initiative-item no-break">
+                <h4>The "One Zeta" Cultural Framework</h4>
+                <p>During rapid growth from 0 to 400+ employees, supported a cultural integration effort through structured workshops and manager enablement sessions to maintain alignment with core organizational values.</p>
+            </div>
+            <div class="initiative-item no-break">
+                <h4>Continuous Employee Recognition Architecture</h4>
+                <p>Designed a structured recognition framework reinforcing behavior-based appreciation. Enabled manager and peer-driven mechanisms, improving engagement and cultural alignment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CORE COMPETENCIES ===== -->
+    <div class="section-title">Core Competencies</div>
+    <div class="competencies-grid">
+        <span class="competency-tag">HR Business Partnering</span>
+        <span class="competency-tag">Performance Management</span>
+        <span class="competency-tag">Change Management</span>
+        <span class="competency-tag">Talent Intelligence &amp; Analytics</span>
+        <span class="competency-tag">AI HR Tech &amp; Automation</span>
+        <span class="competency-tag">DEI Strategy</span>
+        <span class="competency-tag">HR Operations</span>
+        <span class="competency-tag">Total Rewards &amp; Compensation</span>
+        <span class="competency-tag">Talent Acquisition</span>
+        <span class="competency-tag">L&amp;D Program Design</span>
+        <span class="competency-tag">Employee Relations</span>
+        <span class="competency-tag">Policy Design &amp; Governance</span>
+        <span class="competency-tag">HRMS Architecting</span>
+        <span class="competency-tag">Workforce Planning</span>
+        <span class="competency-tag">Data Analytics &amp; Dashboards</span>
+    </div>
+
+    <!-- ===== EDUCATION ===== -->
+    <div class="section-title">Education &amp; Certifications</div>
+    <div class="edu-grid">
+        <div class="edu-item">
+            <h5>MBA – HRM</h5>
+            <p>IPE, Hyderabad · 2013–2015</p>
+        </div>
+        <div class="edu-item">
+            <h5>Bachelors in Engineering</h5>
+            <p>SRM University, Chennai · 2009–2013</p>
+        </div>
+        <div class="edu-item">
+            <h5>Bachelors in Law</h5>
+            <p>Anantha Law College, Hyderabad · 2020–2023</p>
+        </div>
+        <div class="edu-item">
+            <h5>M.A Sociology</h5>
+            <p>Osmania University · May 2020</p>
+        </div>
+        <div class="edu-item">
+            <h5>NLP Certification</h5>
+            <p>OneFluencer · 2018</p>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
